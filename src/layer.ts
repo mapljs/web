@@ -54,7 +54,7 @@ export const tap: <const Deps extends Identifier<any>[]>(
 /**
  * @example
  * ```ts
- * layer.tap(root, async (req) => {
+ * layer.tapAsync(root, async (req) => {
  *   console.log('Request:', req);
  *   await checkRequest(req);
  * });

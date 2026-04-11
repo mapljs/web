@@ -51,15 +51,15 @@ export const _setAwaitedResponse = (
 };
 
 export const _returnRaw = (route: Route): void => {
-  route[2] += `return new Response(${constants.RES},${constants.CTX})`;
+  route[2] = `return new Response(${constants.RES},${constants.CTX})` + route[2];
 };
 
 export const _returnHTML = (route: Route): void => {
-  route[2] += `${constants.HEADERS}.push(${constants.HTML_HEADER});return new Response(${constants.RES},${constants.CTX})`;
+  route[2] = `${constants.HEADERS}.push(${constants.HTML_HEADER});return new Response(${constants.RES},${constants.CTX})` + route[2];
 };
 
 export const _returnJSON = (route: Route): void => {
-  route[2] += `return Response.json(${constants.RES},${constants.CTX})`;
+  route[2] = `return Response.json(${constants.RES},${constants.CTX})` + route[2];
 };
 
 /**
