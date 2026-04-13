@@ -12,6 +12,7 @@ export const CREATE_CTX: string = `let ${HEADERS}=[],${CTX}={status:200,headers:
 // Mapl locals
 export const REQ = 'mr';
 export const INFO = 'mi';
+export const ERR = 'me';
 export const EXEC_CTX = 'mec';
 export const FULL_URL = 'mu';
 

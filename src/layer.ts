@@ -1,5 +1,5 @@
 import type { ResponseState } from './send.ts';
-import type { Router } from './router.ts';
+import type { Route, Router } from './router.ts';
 
 import type { InferDependencies } from './compiler/utils.ts';
 
@@ -7,7 +7,7 @@ import { declareExternal, type Identifier, declareLocal } from 'runtime-compiler
 import { isHydrating } from 'runtime-compiler/config';
 
 export const _callStatement = (
-  router: Router,
+  router: Router | Route,
   f: (...args: any[]) => any,
   deps: Identifier<any>[],
 ): string =>
@@ -21,7 +21,7 @@ export const _callStatement = (
       : `();`);
 
 export const _callAsyncStatement = (
-  router: Router,
+  router: Router | Route,
   f: (...args: any[]) => any,
   deps: Identifier<any>[],
 ): string => ((router[3] |= 1), _callStatement(router, f, deps));
@@ -42,7 +42,7 @@ export const _hydrateCallAsyncStatement = (router: Router, f: (...args: any[]) =
  * ```
  */
 export const tap: <const Deps extends Identifier<any>[]>(
-  router: Router,
+  router: Router | Route,
   f: (...args: [...InferDependencies<Deps>, res: ResponseState]) => any,
   ...args: Deps
 ) => void = isHydrating
@@ -61,7 +61,7 @@ export const tap: <const Deps extends Identifier<any>[]>(
  * ```
  */
 export const tapAsync: <const Deps extends Identifier<any>[]>(
-  router: Router,
+  router: Router | Route,
   f: (...args: [...InferDependencies<Deps>, res: ResponseState]) => any,
   ...args: Deps
 ) => void = isHydrating
@@ -79,7 +79,7 @@ export const tapAsync: <const Deps extends Identifier<any>[]>(
  * ```
  */
 export const defer: <const Deps extends Identifier<any>[]>(
-  router: Router,
+  router: Router | Route,
   f: (...args: [...InferDependencies<Deps>, res: ResponseState]) => any,
   ...args: Deps
 ) => void = isHydrating
@@ -98,7 +98,7 @@ export const defer: <const Deps extends Identifier<any>[]>(
  * ```
  */
 export const deferAsync: <const Deps extends Identifier<any>[]>(
-  router: Router,
+  router: Router | Route,
   f: (...args: [...InferDependencies<Deps>, res: ResponseState]) => any,
   ...args: Deps
 ) => void = isHydrating
@@ -124,7 +124,7 @@ export const deferAsync: <const Deps extends Identifier<any>[]>(
  * ```
  */
 export const parse: <const T, const Deps extends Identifier<any>[]>(
-  router: Router,
+  router: Router | Route,
   f: (...args: [...InferDependencies<Deps>, res: ResponseState]) => T,
   ...args: Deps
 ) => Identifier<T> = isHydrating
@@ -148,9 +148,34 @@ export const parse: <const T, const Deps extends Identifier<any>[]>(
  * ```
  */
 export const parseAsync: <const T, const Deps extends Identifier<any>[]>(
-  router: Router,
+  router: Router | Route,
   f: (...args: [...InferDependencies<Deps>, res: ResponseState]) => T,
   ...args: Deps
 ) => Identifier<Awaited<T>> = isHydrating
   ? (_hydrateCallAsyncStatement as any)
   : (router, f, ...args) => declareLocal(router, 'await ' + _callStatement(router, f, args));
+
+/**
+ * Handle errors of all code after this call.
+ * @param route
+ * @param f
+ * @param args
+ *
+ * @example
+ * ```ts
+ * layer.tap(router, f0); // If this throws errors won't be handled.
+ * layer.onErr(router, (e) => {
+ *   console.error(e);
+ *   return new Response(null, { status: 500 });
+ * });
+ * layer.tap(router, f1); // If this throws errors will be handled.
+ * ```
+ */
+export const onErr = <Deps extends Identifier<any>[]>(
+  route: Router | Route,
+  f: (...args: [...InferDependencies<Deps>, err: any]) => Response | Promise<Response>,
+  ...args: Deps
+): void => {
+  route[0] += 'try{';
+  route[2] = `}catch(${constants.ERR}){return ${_callStatement(route, f, args)}}` + route[2];
+}
