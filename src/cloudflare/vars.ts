@@ -5,6 +5,6 @@ import type {
 } from '@cloudflare/workers-types';
 import type { Identifier } from 'runtime-compiler';
 
-export const request = constants.REQ as Identifier<WorkerRequest>;
+export const request = constants.REQ as Identifier<WorkerRequest<any>>;
 export const env = constants.INFO as Identifier<Cloudflare.Env>;
-export const ctx = constants.EXEC_CTX as Identifier<ExecutionContext>;
+export const ctx = constants.EXEC_CTX as Identifier<ExecutionContext<any>>;

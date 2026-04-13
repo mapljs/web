@@ -39,7 +39,7 @@ const root = router.init();
 layer.tap(root, () => {});
 
 const route = router.get(root, '/');
-send.text(route, () => 'Hi');
+send.body(route, () => 'Hi');
 
 const api = router.branch(root, '/api');
 ```

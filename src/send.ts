@@ -55,7 +55,9 @@ export const _returnRaw = (route: Route): void => {
 };
 
 export const _returnHTML = (route: Route): void => {
-  route[2] = `${constants.HEADERS}.push(${constants.HTML_HEADER});return new Response(${constants.RES},${constants.CTX})` + route[2];
+  route[2] =
+    `${constants.HEADERS}.push(${constants.HTML_HEADER});return new Response(${constants.RES},${constants.CTX})` +
+    route[2];
 };
 
 export const _returnJSON = (route: Route): void => {

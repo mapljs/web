@@ -82,11 +82,8 @@ export const branch = <Params extends any[], Path extends string>(
 
 /**
  * Create a new route.
- * @param router
- * @param method
- * @param path
  */
-export const route = <Params extends any[], Path extends string>(
+export const createRoute = <Params extends any[], Path extends string>(
   router: Router<Params>,
   method: string,
   path: Path,
@@ -106,11 +103,67 @@ export type RouteFn = <Params extends any[], Path extends string>(
   router: Router<Params>,
   path: Path,
 ) => Route<InferParams<Path, Params>>;
-export const get: RouteFn = (router, path) => route(router, 'GET', path);
-export const head: RouteFn = (router, path) => route(router, 'HEAD', path);
-export const post: RouteFn = (router, path) => route(router, 'POST', path);
-export const put: RouteFn = (router, path) => route(router, 'PUT', path);
-export const del: RouteFn = (router, path) => route(router, 'DELETE', path);
-export const patch: RouteFn = (router, path) => route(router, 'PATCH', path);
-export const options: RouteFn = (router, path) => route(router, 'OPTIONS', path);
-export const any: RouteFn = (router, path) => route(router, '', path);
+
+/**
+ * Alias of
+ * ```ts
+ * createRoute(router, 'GET', path);
+ * ```
+ */
+export const get: RouteFn = (router, path) => createRoute(router, 'GET', path);
+
+/**
+ * Alias of
+ * ```ts
+ * createRoute(router, 'HEAD', path);
+ * ```
+ */
+export const head: RouteFn = (router, path) => createRoute(router, 'HEAD', path);
+
+/**
+ * Alias of
+ * ```ts
+ * createRoute(router, 'POST', path);
+ * ```
+ */
+export const post: RouteFn = (router, path) => createRoute(router, 'POST', path);
+
+/**
+ * Alias of
+ * ```ts
+ * createRoute(router, 'PUT', path);
+ * ```
+ */
+export const put: RouteFn = (router, path) => createRoute(router, 'PUT', path);
+
+/**
+ * Alias of
+ * ```ts
+ * createRoute(router, 'DELETE', path);
+ * ```
+ */
+export const del: RouteFn = (router, path) => createRoute(router, 'DELETE', path);
+
+/**
+ * Alias of
+ * ```ts
+ * createRoute(router, 'PATCH', path);
+ * ```
+ */
+export const patch: RouteFn = (router, path) => createRoute(router, 'PATCH', path);
+
+/**
+ * Alias of
+ * ```ts
+ * createRoute(router, 'OPTIONS', path);
+ * ```
+ */
+export const options: RouteFn = (router, path) => createRoute(router, 'OPTIONS', path);
+
+/**
+ * Alias of
+ * ```ts
+ * createRoute(router, '', path);
+ * ```
+ */
+export const any: RouteFn = (router, path) => createRoute(router, '', path);

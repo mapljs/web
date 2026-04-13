@@ -1,24 +1,39 @@
-import { router, send } from '@mapl/web';
-import { compile as genericCompile, vars } from '@mapl/web/generic';
-import { compile as denoCompile } from '@mapl/web/deno';
-import { compile as cloudflareCompile } from '@mapl/web/cloudflare';
+import { layer, router, send } from '@mapl/web';
+import { compile } from '@mapl/web/generic';
+
 import { getDependency } from 'runtime-compiler';
+
+import { t } from 'stnl';
+
+import { parseBody } from './body.ts';
+import { INVALID_REQUEST_BODY } from './error-codes.ts';
 
 const root = router.init();
 
-send.body(
-  router.get(root, '/'),
-  (req, c) => {
-    c.status = 418;
-    return req.url;
-  },
-  vars.request,
-);
+layer.onError(root, (e) => {
+  if (e === INVALID_REQUEST_BODY) return new Response('Invalid body format', { status: 400 });
 
-send.body(router.get(root, '/*'), (id) => id);
-send.html(router.get(root, '/home'), (req) => `<a>${req.url}</a>`, vars.request);
-send.jsonAsync(router.post(root, '/json'), (req) => req.json(), vars.request);
+  console.error(e);
+  return new Response('Internal server error', { status: 500 });
+});
 
-console.log('\ngeneric:', getDependency(genericCompile(root)).toString());
-console.log('\ndeno:', getDependency(denoCompile(root)).toString());
-console.log('\ncloudflare:', getDependency(cloudflareCompile(root)).toString());
+{
+  const route = router.post(root, '/login');
+  send.json(
+    route,
+    (body) => ({ name: body.name }),
+
+    // Parse and assert body
+    parseBody(
+      route,
+      t.dict({
+        name: t.string.concat([t.minLen(3), t.maxLen(32)]),
+        pwd: t.string.concat([t.minLen(8), t.maxLen(64)]),
+      }),
+    ),
+  );
+}
+
+export default {
+  fetch: getDependency(compile(root)),
+};

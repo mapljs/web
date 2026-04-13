@@ -1,0 +1,14 @@
+{
+  "lockfileVersion": 1,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "dependencies": {
+        "stnl": "^2.2.3",
+      },
+    },
+  },
+  "packages": {
+    "stnl": ["stnl@2.2.3", "", {}, "sha512-9OWvDot5lmM4JfJ3JccUc0JFODjxco2SdykGxPUslWTz8NnnRsVc/4JRW9gc0BUdTI1UZuTS2GhjN7GjHOuy1Q=="],
+  }
+}

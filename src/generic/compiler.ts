@@ -19,13 +19,12 @@ export default (isHydrating
 
       for (let i = 0, routes = router[7]; i < routes.length; i++) {
         const route = routes[i];
-        const flags = route[3];
 
         insertItem(
           urlRouter,
           route[7],
           route[4],
-          (flags & 1) === 1
+          (route[3] & 1) === 1
             ? 'return ' +
                 declareLocal(route[6], `async${constants.GENERIC_ARGS}=>{${content(route)}};`) +
                 constants.GENERIC_ARGS
