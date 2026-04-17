@@ -1,9 +1,7 @@
 import type { Scope } from 'runtime-compiler';
 import { isHydrating } from 'runtime-compiler/config';
 
-export interface BaseScope<out Params extends any[] = any[]> extends Scope {
-  [_params]?: Params;
-
+export interface BaseScope extends Scope {
   /**
    * Scope flags.
    *
@@ -29,17 +27,14 @@ export interface BaseScope<out Params extends any[] = any[]> extends Scope {
   6: Scope;
 }
 
-declare const _params: unique symbol;
-type _params = typeof _params;
-
-export interface Router<out Params extends any[] = any[]> extends BaseScope<Params> {
+export interface Router extends BaseScope {
   /**
    * Route list.
    */
   7: Route[];
 }
 
-export interface Route<out Params extends any[] = any[]> extends BaseScope<Params> {
+export interface Route extends BaseScope {
   /**
    * Route method.
    */
@@ -58,7 +53,7 @@ export type InferParams<
 /**
  * Create a root router.
  */
-export const init: () => Router<[]> = isHydrating
+export const init: () => Router = isHydrating
   ? () => ['', 0, '', 0, '', [], ['', 0, ''] as any, []] as any
   : () =>
       [constants.CREATE_CTX, 0, '', 0, '', [], [constants.DECL_GLOBALS, 0, ''] as any, []] as any;
@@ -68,10 +63,10 @@ export const init: () => Router<[]> = isHydrating
  * @param router Parent router
  * @param path Subpath. Must not be `/`.
  */
-export const branch = <Params extends any[], Path extends string>(
-  router: Router<Params>,
-  path: Path,
-): Router<InferParams<Path, Params>> => {
+export const branch = (
+  router: Router,
+  path: string,
+): Router => {
   router = router.slice();
   router[4] += path;
   router[5] = router[5].slice();
@@ -81,11 +76,11 @@ export const branch = <Params extends any[], Path extends string>(
 /**
  * Create a new route.
  */
-export const createRoute = <Params extends any[], Path extends string>(
-  router: Router<Params>,
+export const createRoute = (
+  router: Router,
   method: string,
-  path: Path,
-): Route<InferParams<Path, Params>> => {
+  path: string,
+): Route => {
   // @ts-ignore
   const route: Route<InferParams<Path, Params>> = router.slice();
   route[4] = route[4] === '' ? path : path === '/' ? route[4] : route[4] + path;
@@ -97,10 +92,10 @@ export const createRoute = <Params extends any[], Path extends string>(
   return route;
 };
 
-export type RouteFn = <Params extends any[], Path extends string>(
-  router: Router<Params>,
-  path: Path,
-) => Route<InferParams<Path, Params>>;
+export type RouteFn = (
+  router: Router,
+  path: string,
+) => Route;
 
 /**
  * Alias of
