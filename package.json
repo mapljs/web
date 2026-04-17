@@ -1,0 +1,47 @@
+{
+  "name": "@mapl/web",
+  "version": "0.8",
+  "description": "A compiled web framework for all runtimes",
+  "keywords": [
+    "backend",
+    "cross-runtime",
+    "fast",
+    "framework",
+    "lightweight",
+    "web"
+  ],
+  "license": "MIT",
+  "repository": "mapljs/web",
+  "type": "module",
+  "scripts": {
+    "task": "bun scripts/task.ts",
+    "fmt": "oxfmt",
+    "bench:node": "node --expose-gc --allow-natives-syntax",
+    "bench:deno": "deno run --allow-all --v8-flags=--expose-gc,--allow-natives-syntax"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260417.1",
+    "@swc/core": "^1.15.21",
+    "@types/bun": "^1.3.9",
+    "@types/deno": "^2.5.0",
+    "@types/node": "^25.5.0",
+    "chokidar": "^5.0.0",
+    "mitata": "^1.0.34",
+    "oxc-transform": "^0.121.0",
+    "oxfmt": "^0.41.0",
+    "picocolors": "^1.1.1",
+    "srvx": "^0.11.15",
+    "typescript": "^6.0.2",
+    "wrangler": "^4.83.0"
+  },
+  "trustedDependencies": [
+    "@swc/core",
+    "esbuild",
+    "sharp",
+    "workerd"
+  ],
+  "dependencies": {
+    "@mapl/router": "^0.10.3",
+    "runtime-compiler": "^3.2.0"
+  }
+}

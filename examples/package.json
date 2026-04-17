@@ -1,0 +1,6 @@
+{
+  "type": "module",
+  "dependencies": {
+    "stnl": "^2.2.3"
+  }
+}
